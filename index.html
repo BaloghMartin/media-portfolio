@@ -395,10 +395,9 @@
     }
     </script>
 
-    <!-- Betűtípusok (Google Fonts) és Stíluslap -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap">
+    <!-- Betűtípusok (helyben kiszolgálva) és Stíluslap -->
+    <link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ibm-plex-serif-700-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -610,26 +609,25 @@
                 <div class="subfilter-container" id="subfilterBar"></div>
             </div>
 
-            <!-- Fő Tartalomjegyzék Konténer (Statikus SEO/GEO lista, JS betöltéskor az interaktív kártyákra cserélődik) -->
+            <!-- Fő Tartalomjegyzék Konténer (Interaktív lista + Statikus SEO/GEO/nyomtatási kivonat) -->
             <p id="archiveStatus" class="sr-only" role="status" aria-live="polite"></p>
-            <div id="mediaContainer" class="view-horizontal">
-                <div class="noscript-archive">
-                    <h3>Válogatott publikációk és megjelenések</h3>
-                    <ul>
-                        <li><a href="https://pulzus.hvg.hu/egeszseg/20261109_szules-utani-depresszio-megelozese-rose-program" target="_blank" rel="noopener noreferrer">Már a szülés előtt elkezdhető a szülés utáni depresszió megelőzése</a> — HVG Pulzus (2026-11-09)</li>
-                        <li><a href="https://hvg.hu/360/20261108_hvg-ai-klonozott-szoftverek-szabadalom-szerzoi-jog-artcraft" target="_blank" rel="noopener noreferrer">Rendben van az ingyen Photoshop és Word? Egyre több program esik le az AI-kamionról</a> — hvg360 (2026-11-08)</li>
-                        <li><a href="https://hvg.hu/tudomany/20260928_zsarolovirus-tamadas-ugyeszseg-vadirat-visszafejto-program" target="_blank" rel="noopener noreferrer">Az Ügyészség nevében egy majdnem tökéletes támadás indult, aztán jött a tökéletes is</a> — HVG Tech (2026-09-28)</li>
-                        <li><a href="https://hvg.hu/360/20260927_hvg-mesterseges-intelligencia-matematika-openai-vita" target="_blank" rel="noopener noreferrer">Mi ez a felfordulás most a matematikában? Már miért döntené romba az AI?</a> — hvg360 (2026-09-27)</li>
-                        <li><a href="https://hvg.hu/360/20260817_magyar-allamkincstar-elleni-kibertamadas-elemzes-hvg-ebx" target="_blank" rel="noopener noreferrer">Nem az a csoda, hogy feltörték az Államkincstár rendszerét, inkább az, hogy csak most</a> — hvg360 (2026-08-17)</li>
-                        <li><a href="https://www.youtube.com/watch?v=8Z3wvY1Ghh0" target="_blank" rel="noopener noreferrer">MI, a számítógép – Műsor a mesterséges intelligenciáról</a> — YouTube / SZTE BA Mestermunka (2026-08-10)</li>
-                        <li><a href="https://hvg.hu/360/20260528_hvg-erdos-pal-sejtes-vegtelen-kockas-fuzet-cafolat-openai-mesterseges-intelligencia" target="_blank" rel="noopener noreferrer">Áttörésként emlegetik, hogy Erdős Pál „végtelen kockás füzetét” megcáfolta az AI</a> — hvg360 (2026-05-28)</li>
-                        <li><a href="https://www.youtube.com/watch?v=pG5gYTitEPw&amp;t=1124s" target="_blank" rel="noopener noreferrer">24.hu Ziccer: Szoboszlait is elrontja Slot? – Balogh Martin a fantasy futballról és a gamifikációról</a> — 24.hu Ziccer vendégadás (2025-10-20)</li>
-                        <li><a href="https://open.spotify.com/episode/0tIb8QsrhWbxVlddB5pZ1p" target="_blank" rel="noopener noreferrer">Gameweek 8 előzetes kibeszélő: Wildcard 2024/25 legjobb magyar menedzserével (vendég: Balogh Martin) – 206. adás</a> — Fantasy Besztlíg (2025-10-16)</li>
-                        <li><a href="https://www.youtube.com/watch?v=sxOs0SkHmEo&amp;t=799s" target="_blank" rel="noopener noreferrer">20x TOP 100 FPL GW1 Teams – Balogh Martin a világ 12. helyezettjeként (FPL Harry)</a> — YouTube nemzetközi elemzés (2025-08-10)</li>
-                        <li><a href="https://www.youtube.com/watch?v=dyraHz9U8iU" target="_blank" rel="noopener noreferrer">A bliccelés lélektana és a közösségi közlekedés – Kovács Bendegúz, a BKK szóvivője</a> — Kommcast Különkiadás, riporter (2024-11-12)</li>
-                        <li><a href="https://www.youtube.com/watch?v=9GD0oSlTzak" target="_blank" rel="noopener noreferrer">Közveszélyes néma száguldozás vagy a jövő mobilitása? – Bazsó Gábor Karotta az elektromos autókról</a> — Kommcast Különkiadás, riporter (2024-05-29)</li>
-                    </ul>
-                </div>
+            <div id="mediaContainer" class="view-horizontal"></div>
+            <div class="noscript-archive">
+                <h3>Válogatott publikációk és megjelenések</h3>
+                <ul>
+                    <li><a href="https://pulzus.hvg.hu/egeszseg/20261109_szules-utani-depresszio-megelozese-rose-program" target="_blank" rel="noopener noreferrer">Már a szülés előtt elkezdhető a szülés utáni depresszió megelőzése</a> — HVG Pulzus (2026-11-09)</li>
+                    <li><a href="https://hvg.hu/360/20261108_hvg-ai-klonozott-szoftverek-szabadalom-szerzoi-jog-artcraft" target="_blank" rel="noopener noreferrer">Rendben van az ingyen Photoshop és Word? Egyre több program esik le az AI-kamionról</a> — hvg360 (2026-11-08)</li>
+                    <li><a href="https://hvg.hu/tudomany/20260928_zsarolovirus-tamadas-ugyeszseg-vadirat-visszafejto-program" target="_blank" rel="noopener noreferrer">Az Ügyészség nevében egy majdnem tökéletes támadás indult, aztán jött a tökéletes is</a> — HVG Tech (2026-09-28)</li>
+                    <li><a href="https://hvg.hu/360/20260927_hvg-mesterseges-intelligencia-matematika-openai-vita" target="_blank" rel="noopener noreferrer">Mi ez a felfordulás most a matematikában? Már miért döntené romba az AI?</a> — hvg360 (2026-09-27)</li>
+                    <li><a href="https://hvg.hu/360/20260817_magyar-allamkincstar-elleni-kibertamadas-elemzes-hvg-ebx" target="_blank" rel="noopener noreferrer">Nem az a csoda, hogy feltörték az Államkincstár rendszerét, inkább az, hogy csak most</a> — hvg360 (2026-08-17)</li>
+                    <li><a href="https://www.youtube.com/watch?v=8Z3wvY1Ghh0" target="_blank" rel="noopener noreferrer">MI, a számítógép – Műsor a mesterséges intelligenciáról</a> — YouTube / SZTE BA Mestermunka (2026-08-10)</li>
+                    <li><a href="https://hvg.hu/360/20260528_hvg-erdos-pal-sejtes-vegtelen-kockas-fuzet-cafolat-openai-mesterseges-intelligencia" target="_blank" rel="noopener noreferrer">Áttörésként emlegetik, hogy Erdős Pál „végtelen kockás füzetét” megcáfolta az AI</a> — hvg360 (2026-05-28)</li>
+                    <li><a href="https://www.youtube.com/watch?v=pG5gYTitEPw&amp;t=1124s" target="_blank" rel="noopener noreferrer">24.hu Ziccer: Szoboszlait is elrontja Slot? – Balogh Martin a fantasy futballról és a gamifikációról</a> — 24.hu Ziccer vendégadás (2025-10-20)</li>
+                    <li><a href="https://open.spotify.com/episode/0tIb8QsrhWbxVlddB5pZ1p" target="_blank" rel="noopener noreferrer">Gameweek 8 előzetes kibeszélő: Wildcard 2024/25 legjobb magyar menedzserével (vendég: Balogh Martin) – 206. adás</a> — Fantasy Besztlíg (2025-10-16)</li>
+                    <li><a href="https://www.youtube.com/watch?v=sxOs0SkHmEo&amp;t=799s" target="_blank" rel="noopener noreferrer">20x TOP 100 FPL GW1 Teams – Balogh Martin a világ 12. helyezettjeként (FPL Harry)</a> — YouTube nemzetközi elemzés (2025-08-10)</li>
+                    <li><a href="https://www.youtube.com/watch?v=dyraHz9U8iU" target="_blank" rel="noopener noreferrer">A bliccelés lélektana és a közösségi közlekedés – Kovács Bendegúz, a BKK szóvivője</a> — Kommcast Különkiadás, riporter (2024-11-12)</li>
+                    <li><a href="https://www.youtube.com/watch?v=9GD0oSlTzak" target="_blank" rel="noopener noreferrer">Közveszélyes néma száguldozás vagy a jövő mobilitása? – Bazsó Gábor Karotta az elektromos autókról</a> — Kommcast Különkiadás, riporter (2024-05-29)</li>
+                </ul>
             </div>
         </section>
 
@@ -715,12 +713,12 @@
             <div class="topics-block">
                 <h3 class="summary-column-title">Főbb témakörök</h3>
                 <ul class="topic-chips" aria-label="Főbb publikációs és szakmai témakörök">
-                    <li class="topic-chip">Mesterséges intelligencia</li>
-                    <li class="topic-chip">Kiberbiztonság</li>
-                    <li class="topic-chip">Technológia &amp; digitális jog</li>
-                    <li class="topic-chip">Gazdaság &amp; oktatás</li>
-                    <li class="topic-chip">Média &amp; podcast-utómunka</li>
-                    <li class="topic-chip">Fantasy Premier League &amp; futball</li>
+                    <li><button type="button" class="topic-chip" data-chip-query="Mesterséges intelligencia">Mesterséges intelligencia</button></li>
+                    <li><button type="button" class="topic-chip" data-chip-query="Kiberbiztonság">Kiberbiztonság</button></li>
+                    <li><button type="button" class="topic-chip" data-chip-query="Tech, Digitális tulajdonjog, Szerzői jog, Hardver">Technológia &amp; digitális jog</button></li>
+                    <li><button type="button" class="topic-chip" data-chip-query="Gazdaság, Oktatás">Gazdaság &amp; oktatás</button></li>
+                    <li><button type="button" class="topic-chip" data-chip-filter="podcast">Média &amp; podcast-utómunka</button></li>
+                    <li><button type="button" class="topic-chip" data-chip-query="FPL, Ziccer">Fantasy Premier League &amp; futball</button></li>
                 </ul>
             </div>
         </section>

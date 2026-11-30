@@ -13,6 +13,7 @@ let isInitialized = false;
 
 const isPulzusItem = item => item.platform === "hvg" && item.subCategory === "pulzus";
 const countBy = (list, key, val) => (val === "all" ? list.length : list.filter(item => item[key] === val).length);
+const getScrollBehavior = () => (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
 const MONTHS = [
     "január", "február", "március", "április", "május", "június",
@@ -92,12 +93,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderFeaturedRow();
     initFilters();
+    const hasIncomingFilter = initUrlParams();
     renderSubfilterBar();
     renderContent();
     isInitialized = true;
     initSearch();
+    initTopicChips();
     initEmailCopy();
     initSectionNav();
+
+    if (hasIncomingFilter && !window.location.hash) {
+        document.getElementById("archivum")?.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+    }
 });
 
 function renderFeaturedRow() {
@@ -149,11 +156,11 @@ function renderContent() {
     const container = document.getElementById("mediaContainer");
     if (!container) return;
 
-    const query = normalizeText(currentSearch.trim());
+    const terms = currentSearch.split(",").map(s => normalizeText(s.trim())).filter(Boolean);
     const filtered = mediaItems.filter(item =>
         (currentFilter === "all" || item.platform === currentFilter) &&
         (currentFilter === "all" || currentSubFilter === "all" || item.subCategory === currentSubFilter) &&
-        (!query || item._search.includes(query))
+        (!terms.length || terms.some(term => item._search.includes(term)))
     );
 
     container.innerHTML = filtered.length
@@ -161,7 +168,8 @@ function renderContent() {
         : `
             <div class="empty-state">
                 <p class="empty-state-title">Nincs találat a megadott feltételekkel</p>
-                <p class="empty-state-desc">Próbálj másik keresőszót vagy állítsd vissza az 'Összes' fülre.</p>
+                <p class="empty-state-desc">Próbálj másik keresőszót vagy állítsd vissza a szűrőket.</p>
+                <button type="button" class="reset-filters-btn">Szűrők visszaállítása</button>
             </div>
         `;
 
@@ -259,15 +267,61 @@ function renderSubfilterBar() {
     `;
 }
 
-function initFilters() {
-    const setActiveTab = (root, selector, activeEl) => {
-        root.querySelectorAll(selector).forEach(t => {
-            const isActive = t === activeEl;
-            t.classList.toggle("active", isActive);
-            t.setAttribute("aria-pressed", String(isActive));
-        });
-    };
+function setActiveTab(root, selector, activeEl) {
+    root.querySelectorAll(selector).forEach(t => {
+        const isActive = t === activeEl;
+        t.classList.toggle("active", isActive);
+        t.setAttribute("aria-pressed", String(isActive));
+    });
+}
 
+function cleanQueryIfDefault() {
+    if (currentFilter === "all" && currentSubFilter === "all" && !currentSearch && window.location.search) {
+        try {
+            history.replaceState(null, "", window.location.pathname + window.location.hash);
+        } catch {}
+    }
+}
+
+function applyFilterState({ filter = currentFilter, sub = "all", search = currentSearch } = {}, { render = true } = {}) {
+    const validFilter = filter === "all" || SUBFILTER_CONFIG[filter] ? filter : "all";
+    const validSub = validFilter !== "all" && SUBFILTER_CONFIG[validFilter].options.some(o => o.key === sub) ? sub : "all";
+
+    currentFilter = validFilter;
+    currentSubFilter = validSub;
+    currentSearch = String(search || "");
+
+    const filterGroup = document.querySelector(".filter-group");
+    const activeTab = filterGroup?.querySelector(`.filter-tab[data-filter="${currentFilter}"]`);
+    if (filterGroup && activeTab) setActiveTab(filterGroup, ".filter-tab", activeTab);
+
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput && searchInput.value !== currentSearch) searchInput.value = currentSearch;
+
+    if (render) {
+        renderSubfilterBar();
+        renderContent();
+        cleanQueryIfDefault();
+    }
+}
+
+function initUrlParams() {
+    if (typeof URLSearchParams === "undefined" || !window.location.search) return false;
+    const params = new URLSearchParams(window.location.search);
+    const filter = params.get("filter");
+    const sub = params.get("sub");
+    const q = params.get("q");
+    if (!filter && !sub && !q) return false;
+
+    applyFilterState({
+        filter: filter || "all",
+        sub: sub || "all",
+        search: q || ""
+    }, { render: false });
+    return currentFilter !== "all" || currentSubFilter !== "all" || Boolean(currentSearch);
+}
+
+function initFilters() {
     const filterGroup = document.querySelector(".filter-group");
     if (filterGroup) {
         filterGroup.querySelectorAll(".filter-tab[data-filter]").forEach(tab => {
@@ -280,11 +334,7 @@ function initFilters() {
             if (!tab) return;
             const nextFilter = tab.getAttribute("data-filter");
             if (nextFilter === currentFilter && currentSubFilter === "all") return;
-            setActiveTab(filterGroup, ".filter-tab", tab);
-            currentFilter = nextFilter;
-            currentSubFilter = "all";
-            renderSubfilterBar();
-            renderContent();
+            applyFilterState({ filter: nextFilter, sub: "all" });
         });
     }
 
@@ -300,6 +350,15 @@ function initFilters() {
             renderContent();
         });
     }
+
+    const mediaContainer = document.getElementById("mediaContainer");
+    if (mediaContainer) {
+        mediaContainer.addEventListener("click", e => {
+            if (!e.target.closest(".reset-filters-btn")) return;
+            applyFilterState({ filter: "all", sub: "all", search: "" });
+            document.getElementById("searchInput")?.focus();
+        });
+    }
 }
 
 function initSearch() {
@@ -308,8 +367,25 @@ function initSearch() {
         input.addEventListener("input", e => {
             currentSearch = e.target.value;
             renderContent();
+            cleanQueryIfDefault();
         });
     }
+}
+
+function initTopicChips() {
+    const chipsWrap = document.querySelector(".topic-chips");
+    if (!chipsWrap) return;
+
+    chipsWrap.addEventListener("click", e => {
+        const chip = e.target.closest(".topic-chip");
+        if (!chip) return;
+        applyFilterState({
+            filter: chip.getAttribute("data-chip-filter") || "all",
+            sub: "all",
+            search: chip.getAttribute("data-chip-query") || ""
+        });
+        document.getElementById("archivum")?.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+    });
 }
 
 function initEmailCopy() {
@@ -360,7 +436,6 @@ function initSectionNav() {
 
     let ticking = false;
     let lastActiveId = null;
-    const getScrollBehavior = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
     const update = () => {
         ticking = false;
