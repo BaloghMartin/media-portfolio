@@ -4,6 +4,15 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+Allow: /assets/youtube/yt-01.jpg
+Allow: /assets/youtube/yt-02.jpg
+Allow: /assets/youtube/yt-03.jpg
+Disallow: /assets/hvg/
+Disallow: /assets/podcasts/
+Disallow: /assets/youtube/
+
 User-agent: OAI-SearchBot
 Allow: /
 

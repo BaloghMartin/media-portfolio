@@ -113,7 +113,7 @@ function renderFeaturedRow() {
         return `
             <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="featured-card" title="${escapeHtml(item.title)} — Megnyitás új lapon">
                 <div class="featured-thumb-wrap">
-                    <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" decoding="async">
+                    <img src="${escapeHtml(item.thumbnail)}" alt="${getThumbAlt(item)}" decoding="async">
                     <div class="featured-badge-top">
                         <span class="platform-pill ${pillClass}">★ ${resolvedPillText}</span>
                     </div>
@@ -185,12 +185,18 @@ function getActionLabel(item) {
         : "Cikk elolvasása a hvg.hu-n ↗";
 }
 
+function getThumbAlt(item) {
+    return item.platform === "youtube" && item.subCategory === "own"
+        ? escapeHtml(item.title)
+        : "";
+}
+
 function renderCard(item) {
     const spotlightClass = item.isSpotlight ? " spotlight-card" : "";
     return `
         <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="horizontal-card${spotlightClass}" title="${escapeHtml(item.title)} — Megnyitás új lapon">
             <div class="h-thumb-box">
-                <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy">
+                <img src="${escapeHtml(item.thumbnail)}" alt="${getThumbAlt(item)}" loading="lazy">
             </div>
             <div class="h-content">
                 <div class="h-meta-row">
