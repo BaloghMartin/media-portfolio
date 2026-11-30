@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/markdown" href="https://baloghmartin.com/llms.txt" title="LLMs.txt — Balogh Martin">
 
     <!-- Favicon -->
-    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96x96.png">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -63,7 +63,8 @@
                 "name": "Balogh Martin — Újságíró & Média Portfólió",
                 "description": "Balogh Martin független újságíró, HVG külsős szerző és tartalomgyártó portfóliója: AI, tech, kiberbiztonság, gazdaság, YouTube, Kommcast és FPL.",
                 "inLanguage": "hu",
-                "dateModified": "2026-11-30T18:15:00+01:00",
+                "dateCreated": "2025-11-01T00:00:00+01:00",
+                "dateModified": "2026-11-30T19:00:00+01:00",
                 "isPartOf": {
                     "@id": "https://baloghmartin.com/#website"
                 },
@@ -121,6 +122,9 @@
                 "@type": "Person",
                 "@id": "https://baloghmartin.com/#person",
                 "name": "Balogh Martin",
+                "givenName": "Martin",
+                "familyName": "Balogh",
+                "identifier": "balogh-martin",
                 "alternateName": [
                     "Martin Balogh",
                     "@NotMartinBalogh"
@@ -223,7 +227,8 @@
                             "inLanguage": "hu",
                             "publisher": {
                                 "@type": "NewsMediaOrganization",
-                                "name": "HVG Pulzus"
+                                "name": "HVG Pulzus",
+                                "url": "https://pulzus.hvg.hu/"
                             },
                             "author": {
                                 "@id": "https://baloghmartin.com/#person"
@@ -241,7 +246,8 @@
                             "inLanguage": "hu",
                             "publisher": {
                                 "@type": "NewsMediaOrganization",
-                                "name": "hvg360"
+                                "name": "hvg360",
+                                "url": "https://hvg.hu/360"
                             },
                             "author": {
                                 "@id": "https://baloghmartin.com/#person"
@@ -259,7 +265,8 @@
                             "inLanguage": "hu",
                             "publisher": {
                                 "@type": "NewsMediaOrganization",
-                                "name": "hvg360"
+                                "name": "hvg360",
+                                "url": "https://hvg.hu/360"
                             },
                             "author": {
                                 "@id": "https://baloghmartin.com/#person"
@@ -277,7 +284,8 @@
                             "inLanguage": "hu",
                             "publisher": {
                                 "@type": "NewsMediaOrganization",
-                                "name": "hvg360"
+                                "name": "hvg360",
+                                "url": "https://hvg.hu/360"
                             },
                             "author": {
                                 "@id": "https://baloghmartin.com/#person"
@@ -392,6 +400,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
 </head>
 <body id="top">
 
@@ -500,7 +509,7 @@
             <div class="featured-grid" id="featuredGrid">
                 <a href="https://pulzus.hvg.hu/egeszseg/20261109_szules-utani-depresszio-megelozese-rose-program" target="_blank" rel="noopener noreferrer" class="featured-card" title="Már a szülés előtt elkezdhető a szülés utáni depresszió megelőzése — Megnyitás új lapon">
                     <div class="featured-thumb-wrap">
-                        <img src="assets/hvg/hvg-14.jpg" alt="" decoding="async">
+                        <img src="assets/hvg/hvg-14.jpg" alt="" width="810" height="540" decoding="async">
                         <div class="featured-badge-top">
                             <span class="platform-pill hvg-pulzus">★ Legfrissebb HVG Pulzus Cikk</span>
                         </div>
@@ -521,7 +530,7 @@
                 </a>
                 <a href="https://www.youtube.com/watch?v=8Z3wvY1Ghh0" target="_blank" rel="noopener noreferrer" class="featured-card" title="MI, a számítógép – Műsor a mesterséges intelligenciáról — Megnyitás új lapon">
                     <div class="featured-thumb-wrap">
-                        <img src="assets/youtube/yt-01.jpg" alt="MI, a számítógép – Műsor a mesterséges intelligenciáról" decoding="async">
+                        <img src="assets/youtube/yt-01.jpg" alt="MI, a számítógép – Műsor a mesterséges intelligenciáról" width="1280" height="720" decoding="async">
                         <div class="featured-badge-top">
                             <span class="platform-pill youtube">★ Legfrissebb YouTube Műsor</span>
                         </div>
@@ -542,7 +551,7 @@
                 </a>
                 <a href="https://www.youtube.com/watch?v=hZ98bDYryig" target="_blank" rel="noopener noreferrer" class="featured-card" title="Kommcast 2026. október – Petur András, Krokovay Ábel és Lovas Marci, Jancsák Csaba, Juharos Ágota, Kiss Endi — Megnyitás új lapon">
                     <div class="featured-thumb-wrap">
-                        <img src="assets/podcasts/kommcast-2026-10.jpg" alt="" decoding="async">
+                        <img src="assets/podcasts/kommcast-2026-10.jpg" alt="" width="1280" height="720" decoding="async">
                         <div class="featured-badge-top">
                             <span class="platform-pill podcast">★ Legfrissebb Podcast Adás</span>
                         </div>
@@ -601,27 +610,26 @@
                 <div class="subfilter-container" id="subfilterBar"></div>
             </div>
 
-            <!-- Fő Tartalomjegyzék Konténer (Dinamikusan renderelve, JS nélkül noscript fallbackkel) -->
+            <!-- Fő Tartalomjegyzék Konténer (Statikus SEO/GEO lista, JS betöltéskor az interaktív kártyákra cserélődik) -->
+            <p id="archiveStatus" class="sr-only" role="status" aria-live="polite"></p>
             <div id="mediaContainer" class="view-horizontal">
-                <noscript>
-                    <div class="noscript-archive">
-                        <h3>Válogatott publikációk és megjelenések</h3>
-                        <ul>
-                            <li><a href="https://pulzus.hvg.hu/egeszseg/20261109_szules-utani-depresszio-megelozese-rose-program" target="_blank" rel="noopener noreferrer">Már a szülés előtt elkezdhető a szülés utáni depresszió megelőzése</a> — HVG Pulzus (2026-11-09)</li>
-                            <li><a href="https://hvg.hu/360/20261108_hvg-ai-klonozott-szoftverek-szabadalom-szerzoi-jog-artcraft" target="_blank" rel="noopener noreferrer">Rendben van az ingyen Photoshop és Word? Egyre több program esik le az AI-kamionról</a> — hvg360 (2026-11-08)</li>
-                            <li><a href="https://hvg.hu/tudomany/20260928_zsarolovirus-tamadas-ugyeszseg-vadirat-visszafejto-program" target="_blank" rel="noopener noreferrer">Az Ügyészség nevében egy majdnem tökéletes támadás indult, aztán jött a tökéletes is</a> — HVG Tech (2026-09-28)</li>
-                            <li><a href="https://hvg.hu/360/20260927_hvg-mesterseges-intelligencia-matematika-openai-vita" target="_blank" rel="noopener noreferrer">Mi ez a felfordulás most a matematikában? Már miért döntené romba az AI?</a> — hvg360 (2026-09-27)</li>
-                            <li><a href="https://hvg.hu/360/20260817_magyar-allamkincstar-elleni-kibertamadas-elemzes-hvg-ebx" target="_blank" rel="noopener noreferrer">Nem az a csoda, hogy feltörték az Államkincstár rendszerét, inkább az, hogy csak most</a> — hvg360 (2026-08-17)</li>
-                            <li><a href="https://www.youtube.com/watch?v=8Z3wvY1Ghh0" target="_blank" rel="noopener noreferrer">MI, a számítógép – Műsor a mesterséges intelligenciáról</a> — YouTube / SZTE BA Mestermunka (2026-08-10)</li>
-                            <li><a href="https://hvg.hu/360/20260528_hvg-erdos-pal-sejtes-vegtelen-kockas-fuzet-cafolat-openai-mesterseges-intelligencia" target="_blank" rel="noopener noreferrer">Áttörésként emlegetik, hogy Erdős Pál „végtelen kockás füzetét” megcáfolta az AI</a> — hvg360 (2026-05-28)</li>
-                            <li><a href="https://www.youtube.com/watch?v=pG5gYTitEPw&amp;t=1124s" target="_blank" rel="noopener noreferrer">24.hu Ziccer: Szoboszlait is elrontja Slot? – Balogh Martin a fantasy futballról és a gamifikációról</a> — 24.hu Ziccer vendégadás (2025-10-20)</li>
-                            <li><a href="https://open.spotify.com/episode/0tIb8QsrhWbxVlddB5pZ1p" target="_blank" rel="noopener noreferrer">Gameweek 8 előzetes kibeszélő: Wildcard 2024/25 legjobb magyar menedzserével (vendég: Balogh Martin) – 206. adás</a> — Fantasy Besztlíg (2025-10-16)</li>
-                            <li><a href="https://www.youtube.com/watch?v=sxOs0SkHmEo&amp;t=799s" target="_blank" rel="noopener noreferrer">20x TOP 100 FPL GW1 Teams – Balogh Martin a világ 12. helyezettjeként (FPL Harry)</a> — YouTube nemzetközi elemzés (2025-08-10)</li>
-                            <li><a href="https://www.youtube.com/watch?v=dyraHz9U8iU" target="_blank" rel="noopener noreferrer">A bliccelés lélektana és a közösségi közlekedés – Kovács Bendegúz, a BKK szóvivője</a> — Kommcast Különkiadás, riporter (2024-11-12)</li>
-                            <li><a href="https://www.youtube.com/watch?v=9GD0oSlTzak" target="_blank" rel="noopener noreferrer">Közveszélyes néma száguldozás vagy a jövő mobilitása? – Bazsó Gábor Karotta az elektromos autókról</a> — Kommcast Különkiadás, riporter (2024-05-29)</li>
-                        </ul>
-                    </div>
-                </noscript>
+                <div class="noscript-archive">
+                    <h3>Válogatott publikációk és megjelenések</h3>
+                    <ul>
+                        <li><a href="https://pulzus.hvg.hu/egeszseg/20261109_szules-utani-depresszio-megelozese-rose-program" target="_blank" rel="noopener noreferrer">Már a szülés előtt elkezdhető a szülés utáni depresszió megelőzése</a> — HVG Pulzus (2026-11-09)</li>
+                        <li><a href="https://hvg.hu/360/20261108_hvg-ai-klonozott-szoftverek-szabadalom-szerzoi-jog-artcraft" target="_blank" rel="noopener noreferrer">Rendben van az ingyen Photoshop és Word? Egyre több program esik le az AI-kamionról</a> — hvg360 (2026-11-08)</li>
+                        <li><a href="https://hvg.hu/tudomany/20260928_zsarolovirus-tamadas-ugyeszseg-vadirat-visszafejto-program" target="_blank" rel="noopener noreferrer">Az Ügyészség nevében egy majdnem tökéletes támadás indult, aztán jött a tökéletes is</a> — HVG Tech (2026-09-28)</li>
+                        <li><a href="https://hvg.hu/360/20260927_hvg-mesterseges-intelligencia-matematika-openai-vita" target="_blank" rel="noopener noreferrer">Mi ez a felfordulás most a matematikában? Már miért döntené romba az AI?</a> — hvg360 (2026-09-27)</li>
+                        <li><a href="https://hvg.hu/360/20260817_magyar-allamkincstar-elleni-kibertamadas-elemzes-hvg-ebx" target="_blank" rel="noopener noreferrer">Nem az a csoda, hogy feltörték az Államkincstár rendszerét, inkább az, hogy csak most</a> — hvg360 (2026-08-17)</li>
+                        <li><a href="https://www.youtube.com/watch?v=8Z3wvY1Ghh0" target="_blank" rel="noopener noreferrer">MI, a számítógép – Műsor a mesterséges intelligenciáról</a> — YouTube / SZTE BA Mestermunka (2026-08-10)</li>
+                        <li><a href="https://hvg.hu/360/20260528_hvg-erdos-pal-sejtes-vegtelen-kockas-fuzet-cafolat-openai-mesterseges-intelligencia" target="_blank" rel="noopener noreferrer">Áttörésként emlegetik, hogy Erdős Pál „végtelen kockás füzetét” megcáfolta az AI</a> — hvg360 (2026-05-28)</li>
+                        <li><a href="https://www.youtube.com/watch?v=pG5gYTitEPw&amp;t=1124s" target="_blank" rel="noopener noreferrer">24.hu Ziccer: Szoboszlait is elrontja Slot? – Balogh Martin a fantasy futballról és a gamifikációról</a> — 24.hu Ziccer vendégadás (2025-10-20)</li>
+                        <li><a href="https://open.spotify.com/episode/0tIb8QsrhWbxVlddB5pZ1p" target="_blank" rel="noopener noreferrer">Gameweek 8 előzetes kibeszélő: Wildcard 2024/25 legjobb magyar menedzserével (vendég: Balogh Martin) – 206. adás</a> — Fantasy Besztlíg (2025-10-16)</li>
+                        <li><a href="https://www.youtube.com/watch?v=sxOs0SkHmEo&amp;t=799s" target="_blank" rel="noopener noreferrer">20x TOP 100 FPL GW1 Teams – Balogh Martin a világ 12. helyezettjeként (FPL Harry)</a> — YouTube nemzetközi elemzés (2025-08-10)</li>
+                        <li><a href="https://www.youtube.com/watch?v=dyraHz9U8iU" target="_blank" rel="noopener noreferrer">A bliccelés lélektana és a közösségi közlekedés – Kovács Bendegúz, a BKK szóvivője</a> — Kommcast Különkiadás, riporter (2024-11-12)</li>
+                        <li><a href="https://www.youtube.com/watch?v=9GD0oSlTzak" target="_blank" rel="noopener noreferrer">Közveszélyes néma száguldozás vagy a jövő mobilitása? – Bazsó Gábor Karotta az elektromos autókról</a> — Kommcast Különkiadás, riporter (2024-05-29)</li>
+                    </ul>
+                </div>
             </div>
         </section>
 

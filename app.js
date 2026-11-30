@@ -9,7 +9,10 @@ let currentFilter = "all";
 let currentSubFilter = "all";
 let currentSearch = "";
 let mediaItems = [];
-let refreshSectionNav = () => {};
+let isInitialized = false;
+
+const isPulzusItem = item => item.platform === "hvg" && item.subCategory === "pulzus";
+const countBy = (list, key, val) => (val === "all" ? list.length : list.filter(item => item[key] === val).length);
 
 const MONTHS = [
     "január", "február", "március", "április", "május", "június",
@@ -79,13 +82,19 @@ const PODCAST_ACTIONS = {
 document.addEventListener("DOMContentLoaded", () => {
     const db = typeof MEDIA_DATABASE !== "undefined" ? MEDIA_DATABASE : [];
 
-    // Szigorú időrendi rendezés: legfrissebb elöl
-    mediaItems = [...db].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    // Szigorú időrendi rendezés (legfrissebb elöl) + egyszeri keresőindexelés
+    mediaItems = [...db]
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+        .map(item => ({
+            ...item,
+            _search: normalizeText([item.title, item.lead, item.column, ...(item.tags || [])].join("\n"))
+        }));
 
     renderFeaturedRow();
     initFilters();
     renderSubfilterBar();
     renderContent();
+    isInitialized = true;
     initSearch();
     initEmailCopy();
     initSectionNav();
@@ -105,7 +114,7 @@ function renderFeaturedRow() {
     }
 
     featuredGrid.innerHTML = featured.map(({ platform, pillText, actionLabel, item }) => {
-        const isPulzus = platform === "hvg" && item.subCategory === "pulzus";
+        const isPulzus = isPulzusItem(item);
         const pillClass = isPulzus ? "hvg-pulzus" : platform;
         const resolvedPillText = isPulzus ? "Legfrissebb HVG Pulzus Cikk" : pillText;
         const resolvedActionLabel = isPulzus ? "Cikk olvasása a HVG Pulzuson ↗" : actionLabel;
@@ -113,7 +122,7 @@ function renderFeaturedRow() {
         return `
             <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="featured-card" title="${escapeHtml(item.title)} — Megnyitás új lapon">
                 <div class="featured-thumb-wrap">
-                    <img src="${escapeHtml(item.thumbnail)}" alt="${getThumbAlt(item)}" decoding="async">
+                    <img src="${escapeHtml(item.thumbnail)}" alt="${getThumbAlt(item)}" width="1280" height="720" decoding="async">
                     <div class="featured-badge-top">
                         <span class="platform-pill ${pillClass}">★ ${resolvedPillText}</span>
                     </div>
@@ -141,14 +150,11 @@ function renderContent() {
     if (!container) return;
 
     const query = normalizeText(currentSearch.trim());
-    const filtered = mediaItems.filter(item => {
-        if (currentFilter !== "all" && item.platform !== currentFilter) return false;
-        if (currentFilter !== "all" && currentSubFilter !== "all" && item.subCategory !== currentSubFilter) return false;
-        if (!query) return true;
-
-        const haystack = [item.title, item.lead, item.column, ...(item.tags || [])].join("\n");
-        return normalizeText(haystack).includes(query);
-    });
+    const filtered = mediaItems.filter(item =>
+        (currentFilter === "all" || item.platform === currentFilter) &&
+        (currentFilter === "all" || currentSubFilter === "all" || item.subCategory === currentSubFilter) &&
+        (!query || item._search.includes(query))
+    );
 
     container.innerHTML = filtered.length
         ? filtered.map(renderCard).join("")
@@ -158,7 +164,15 @@ function renderContent() {
                 <p class="empty-state-desc">Próbálj másik keresőszót vagy állítsd vissza az 'Összes' fülre.</p>
             </div>
         `;
-    refreshSectionNav();
+
+    const statusEl = document.getElementById("archiveStatus");
+    if (statusEl && isInitialized) {
+        statusEl.textContent = filtered.length
+            ? `${filtered.length} megjelenés látható.`
+            : "Nincs találat a megadott feltételekkel.";
+    }
+
+    window.dispatchEvent(new Event("scroll"));
 }
 
 function getPlatformBadge(item) {
@@ -170,7 +184,7 @@ function getPlatformBadge(item) {
         return `<span class="platform-pill ${cls}">${label}</span>`;
     }
 
-    const isPulzus = item.platform === "hvg" && item.subCategory === "pulzus";
+    const isPulzus = isPulzusItem(item);
     const cls = isPulzus ? "hvg-pulzus" : item.platform;
     const prefix = item.platform === "youtube" ? "YouTube • " : isPulzus ? "HVG " : "HVG • ";
     return `<span class="platform-pill ${cls}">${prefix}${escapeHtml(item.column)}</span>`;
@@ -180,7 +194,7 @@ function getActionLabel(item) {
     if (item.actionLabel) return escapeHtml(item.actionLabel);
     if (item.platform === "youtube") return "Videó megtekintése a YouTube-on ↗";
     if (item.platform === "podcast") return PODCAST_ACTIONS[item.subCategory] || PODCAST_ACTIONS.reporter;
-    return item.subCategory === "pulzus"
+    return isPulzusItem(item)
         ? "Cikk elolvasása a HVG Pulzuson ↗"
         : "Cikk elolvasása a hvg.hu-n ↗";
 }
@@ -196,7 +210,7 @@ function renderCard(item) {
     return `
         <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="horizontal-card${spotlightClass}" title="${escapeHtml(item.title)} — Megnyitás új lapon">
             <div class="h-thumb-box">
-                <img src="${escapeHtml(item.thumbnail)}" alt="${getThumbAlt(item)}" loading="lazy">
+                <img src="${escapeHtml(item.thumbnail)}" alt="${getThumbAlt(item)}" width="800" height="500" loading="lazy" decoding="async">
             </div>
             <div class="h-content">
                 <div class="h-meta-row">
@@ -227,9 +241,7 @@ function renderSubfilterBar() {
 
     const platformItems = mediaItems.filter(item => item.platform === currentFilter);
     const buttonsHtml = config.options.map(({ key, text }) => {
-        const count = key === "all"
-            ? platformItems.length
-            : platformItems.filter(item => item.subCategory === key).length;
+        const count = countBy(platformItems, "subCategory", key);
         const isActive = key === currentSubFilter;
         const activeClass = isActive ? " active" : "";
         return `
@@ -259,19 +271,17 @@ function initFilters() {
     const filterGroup = document.querySelector(".filter-group");
     if (filterGroup) {
         filterGroup.querySelectorAll(".filter-tab[data-filter]").forEach(tab => {
-            const filter = tab.getAttribute("data-filter");
-            const count = filter === "all"
-                ? mediaItems.length
-                : mediaItems.filter(item => item.platform === filter).length;
             const countEl = tab.querySelector(".tab-count");
-            if (countEl) countEl.textContent = count;
+            if (countEl) countEl.textContent = countBy(mediaItems, "platform", tab.getAttribute("data-filter"));
         });
 
         filterGroup.addEventListener("click", e => {
             const tab = e.target.closest(".filter-tab[data-filter]");
             if (!tab) return;
+            const nextFilter = tab.getAttribute("data-filter");
+            if (nextFilter === currentFilter && currentSubFilter === "all") return;
             setActiveTab(filterGroup, ".filter-tab", tab);
-            currentFilter = tab.getAttribute("data-filter");
+            currentFilter = nextFilter;
             currentSubFilter = "all";
             renderSubfilterBar();
             renderContent();
@@ -283,8 +293,10 @@ function initFilters() {
         subfilterBar.addEventListener("click", e => {
             const subTab = e.target.closest(".subfilter-tab[data-subfilter]");
             if (!subTab) return;
+            const nextSub = subTab.getAttribute("data-subfilter");
+            if (nextSub === currentSubFilter) return;
             setActiveTab(subfilterBar, ".subfilter-tab", subTab);
-            currentSubFilter = subTab.getAttribute("data-subfilter");
+            currentSubFilter = nextSub;
             renderContent();
         });
     }
@@ -425,7 +437,6 @@ function initSectionNav() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-    refreshSectionNav = onScroll;
     update();
 }
 

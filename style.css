@@ -461,25 +461,42 @@ body {
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
 
-.featured-header {
+.featured-header,
+.archive-header,
+.summary-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--border-subtle);
 }
 
-.featured-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+.featured-eyebrow,
+.archive-eyebrow,
+.summary-eyebrow {
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1.2px;
     color: var(--text-primary);
+}
+
+.featured-caption,
+.archive-caption,
+.summary-caption {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.featured-header {
+    margin-bottom: 18px;
+}
+
+.featured-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .pulse-dot {
@@ -497,8 +514,6 @@ body {
 }
 
 .featured-caption {
-    font-size: 12px;
-    color: var(--text-muted);
     font-family: var(--font-sans);
 }
 
@@ -670,28 +685,9 @@ body {
 }
 
 .archive-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
     gap: 4px 16px;
     margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-.archive-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: var(--text-primary);
-}
-
-.archive-caption {
-    font-size: 12px;
-    color: var(--text-muted);
 }
 
 .toolbar-container {
@@ -1097,6 +1093,10 @@ body {
 /* ==========================================================================
    8. Szakmai háttér & Gyakori kérdések
    ========================================================================== */
+.js .noscript-archive {
+    display: none;
+}
+
 .noscript-archive {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
@@ -1138,28 +1138,9 @@ body {
 }
 
 .summary-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
     gap: 6px 16px;
     margin-bottom: 22px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-.summary-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: var(--text-primary);
-}
-
-.summary-caption {
-    font-size: 12px;
-    color: var(--text-muted);
 }
 
 .profile-summary-grid {
@@ -1341,7 +1322,19 @@ body {
     }
 }
 
-/* Akadálymentesség, billentyűzetes fókusz és csökkentett mozgás */
+/* Akadálymentesség, képernyőolvasós állapotjelzés, fókusz és csökkentett mozgás */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
 a:focus-visible,
 button:focus-visible,
 .search-input:focus-visible {
