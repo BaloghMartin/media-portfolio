@@ -120,7 +120,7 @@ function renderFeaturedRow() {
         const resolvedActionLabel = isPulzus ? "Cikk olvasása a HVG Pulzuson ↗" : actionLabel;
 
         return `
-            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="featured-card" title="${escapeHtml(item.title)} — Megnyitás új lapon">
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="featured-card">
                 <div class="featured-thumb-wrap">
                     <img src="${escapeHtml(item.thumbnail)}" alt="${getThumbAlt(item)}" width="1280" height="720" decoding="async">
                     <div class="featured-badge-top">
@@ -208,7 +208,7 @@ function getThumbAlt(item) {
 function renderCard(item) {
     const spotlightClass = item.isSpotlight ? " spotlight-card" : "";
     return `
-        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="horizontal-card${spotlightClass}" title="${escapeHtml(item.title)} — Megnyitás új lapon">
+        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="horizontal-card${spotlightClass}">
             <div class="h-thumb-box">
                 <img src="${escapeHtml(item.thumbnail)}" alt="${getThumbAlt(item)}" width="800" height="500" loading="lazy" decoding="async">
             </div>
