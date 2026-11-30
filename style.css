@@ -854,6 +854,34 @@ body {
     margin-bottom: 16px;
 }
 
+.archive-caption[hidden],
+.clear-filters-btn[hidden] {
+    display: none;
+}
+
+.clear-filters-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.clear-filters-btn:hover {
+    color: #ffffff;
+    border-color: var(--accent-gold);
+    background: var(--bg-page);
+}
+
 .toolbar-container {
     display: flex;
     flex-wrap: wrap;
@@ -940,7 +968,7 @@ body {
 }
 
 .search-input {
-    width: 245px;
+    width: 275px;
     appearance: none;
     -webkit-appearance: none;
     background: var(--bg-page);
@@ -1263,6 +1291,9 @@ body {
     .search-input {
         width: 100%;
     }
+    .search-input {
+        font-size: 16px;
+    }
     .horizontal-card {
         grid-template-columns: 1fr;
         gap: 14px;
@@ -1555,18 +1586,29 @@ button:focus-visible,
     padding: 24px;
 }
 
-.not-found-card {
-    max-width: 480px;
+.not-found-shell {
+    max-width: 460px;
     width: 100%;
+}
+
+.not-found-brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-bottom: 16px;
+}
+
+.not-found-brand .brand-logo {
+    border: 1px solid var(--border-medium);
+    border-radius: 7px;
+}
+
+.not-found-card {
     padding: 36px 32px;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     text-align: center;
-}
-
-.not-found-card .brand-logo {
-    margin: 0 auto 18px auto;
 }
 
 .not-found-code {
@@ -1609,13 +1651,28 @@ button:focus-visible,
     border-color: var(--border-strong);
 }
 
+@media (max-width: 480px) {
+    .not-found-card {
+        padding: 28px 20px;
+    }
+    .not-found-title {
+        font-size: 22px;
+    }
+}
+
 /* Nyomtatható / PDF nézet (Kompakt szakmai CV + válogatott munkák) */
 @media print {
+    @page {
+        size: A4;
+        margin: 10mm 13mm;
+    }
     body {
         background: #ffffff;
-        color: #111111;
-        font-size: 10.5pt;
-        line-height: 1.45;
+        color: #18181b;
+        font-size: 9pt;
+        line-height: 1.38;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
     .site-container {
         max-width: 100%;
@@ -1630,65 +1687,178 @@ button:focus-visible,
     .site-footer-top {
         display: none !important;
     }
+    main {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .profile-summary-section {
+        order: 1;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: none !important;
+    }
+    .archive-section {
+        order: 2;
+        margin: 0 !important;
+    }
     .js .noscript-archive,
     .noscript-archive {
         display: block !important;
-        background: none;
-        border: none;
-        padding: 0;
-        margin-bottom: 18px;
-    }
-    .author-banner,
-    .profile-summary-section,
-    .cv-item,
-    .faq-item {
-        background: none;
-        border-color: #d4d4d8;
-        box-shadow: none;
-        break-inside: avoid;
+        background: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        break-before: page;
+        page-break-before: always;
     }
     .author-banner {
-        padding: 18px 20px;
-        margin-bottom: 16px;
+        grid-template-columns: 1fr auto !important;
+        gap: 8px 18px !important;
+        padding: 0 0 9px 0 !important;
+        margin-bottom: 10px !important;
+        background: none !important;
+        border: none !important;
+        border-bottom: 1.5px solid #18181b !important;
+        border-radius: 0 !important;
+        min-height: 0 !important;
     }
     .author-avatar-box {
-        width: 110px;
-        height: 130px;
-        box-shadow: none;
-        border-color: #d4d4d8;
+        order: 0 !important;
+        width: 82px !important;
+        height: 98px !important;
+        border: 1px solid #d4d4d8 !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
     }
-    .author-title,
+    .author-title {
+        font-size: 20pt !important;
+        color: #09090b !important;
+        margin-bottom: 4px !important;
+    }
+    .author-bio {
+        font-size: 9pt !important;
+        line-height: 1.4 !important;
+        color: #27272a !important;
+        margin-bottom: 0 !important;
+    }
+    .author-social-row {
+        grid-column: 1 / -1 !important;
+        padding-top: 7px !important;
+        border-top: 1px solid #e4e4e7 !important;
+        gap: 5px 14px !important;
+    }
+    .social-pill {
+        background: none !important;
+        border: none !important;
+        padding: 0 !important;
+        font-size: 8.5pt !important;
+        color: #27272a !important;
+    }
+    .social-pill.email span {
+        display: none !important;
+    }
+    .social-pill.email::after {
+        content: attr(data-u) "@" attr(data-d);
+    }
+    .summary-header {
+        margin-bottom: 8px !important;
+        padding-bottom: 5px !important;
+        border-bottom: 1px solid #d4d4d8 !important;
+    }
+    .profile-summary-grid {
+        grid-template-columns: 1.02fr 0.98fr !important;
+        gap: 14px !important;
+    }
+    .cv-list,
+    .faq-list {
+        gap: 6px !important;
+    }
+    .cv-item,
+    .faq-item {
+        background: none !important;
+        border: 1px solid #e4e4e7 !important;
+        border-radius: 6px !important;
+        padding: 6px 9px !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
     .cv-title,
     .faq-question,
     .noscript-archive h3,
     .noscript-archive a,
     .cv-org,
     .summary-eyebrow {
-        color: #000000;
+        color: #09090b !important;
     }
-    .author-bio,
+    .cv-title,
+    .faq-question {
+        font-size: 9pt !important;
+        margin-bottom: 2px !important;
+    }
     .cv-desc,
-    .faq-answer,
-    .noscript-archive li,
+    .faq-answer {
+        font-size: 8pt !important;
+        line-height: 1.34 !important;
+        color: #3f3f46 !important;
+    }
+    .topics-block {
+        margin-top: 10px !important;
+        padding-top: 8px !important;
+        border-top: 1px solid #e4e4e7 !important;
+        break-inside: avoid;
+    }
+    .topic-chip {
+        background: none !important;
+        border: 1px solid #d4d4d8 !important;
+        color: #27272a !important;
+        font-size: 8pt !important;
+        padding: 2px 7px !important;
+    }
+    .noscript-archive h3 {
+        font-size: 11.5pt !important;
+        margin-bottom: 10px !important;
+        padding-bottom: 6px !important;
+        border-bottom: 1px solid #d4d4d8 !important;
+    }
+    .noscript-archive ul {
+        gap: 6px !important;
+    }
+    .noscript-archive li {
+        font-size: 8.5pt !important;
+        line-height: 1.35 !important;
+        color: #3f3f46 !important;
+        padding-left: 10px;
+        position: relative;
+        break-inside: avoid;
+    }
+    .noscript-archive li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #71717a;
+    }
+    .noscript-archive a {
+        font-weight: 500;
+        text-decoration: none !important;
+    }
     .cv-period,
-    .social-pill,
     .summary-caption,
     .summary-column-title,
     .site-footer-bottom {
-        color: #333333;
-    }
-    .social-pill,
-    .topic-chip {
-        background: none;
-        border-color: #a1a1aa;
-        color: #222222;
-    }
-    .profile-summary-section {
-        margin-top: 18px;
-        padding: 16px 18px;
+        color: #52525b !important;
     }
     .site-footer {
-        margin-top: 18px;
-        padding: 12px 0 0 0;
+        margin-top: 12px !important;
+        padding: 8px 0 0 0 !important;
+        border-top: 1px solid #e4e4e7 !important;
+    }
+    .site-footer-bottom {
+        flex-direction: row !important;
+        font-size: 8pt !important;
+        padding-top: 0 !important;
+        border: none !important;
     }
 }

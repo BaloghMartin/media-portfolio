@@ -173,6 +173,14 @@ function renderContent() {
             </div>
         `;
 
+    const hasActiveFilter = currentFilter !== "all" || currentSubFilter !== "all" || Boolean(terms.length);
+    const captionEl = document.getElementById("archiveCaption");
+    const clearBtn = document.getElementById("clearFiltersBtn");
+    if (captionEl && clearBtn) {
+        captionEl.hidden = hasActiveFilter;
+        clearBtn.hidden = !hasActiveFilter;
+    }
+
     const statusEl = document.getElementById("archiveStatus");
     if (statusEl && isInitialized) {
         statusEl.textContent = filtered.length
@@ -358,6 +366,11 @@ function initFilters() {
             applyFilterState({ filter: "all", sub: "all", search: "" });
             document.getElementById("searchInput")?.focus();
         });
+    }
+
+    const clearBtn = document.getElementById("clearFiltersBtn");
+    if (clearBtn) {
+        clearBtn.addEventListener("click", () => applyFilterState({ filter: "all", sub: "all", search: "" }));
     }
 }
 
