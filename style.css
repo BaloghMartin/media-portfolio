@@ -1707,8 +1707,8 @@ button:focus-visible,
         border-radius: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        break-before: page;
+        page-break-before: always;
     }
     .author-banner {
         grid-template-columns: 1fr auto !important;
@@ -1839,6 +1839,8 @@ button:focus-visible,
         margin-bottom: 10px !important;
         padding-bottom: 7px !important;
         border-bottom: 1.5px solid #18181b !important;
+        break-after: avoid;
+        page-break-after: avoid;
     }
     .noscript-archive ul {
         gap: 0 !important;
