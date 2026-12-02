@@ -191,6 +191,7 @@ const MEDIA_DATABASE = [
         "tags": [
             "SZTE Mestermunka",
             "Mesterséges Intelligencia",
+            "AI",
             "Dr. Rab Árpád",
             "Dr. Mezei Péter",
             "ChatGPT",
@@ -531,6 +532,7 @@ const MEDIA_DATABASE = [
             "24.hu",
             "Ziccer",
             "Vendégszereplés",
+            "FPL",
             "Fantasy Football",
             "Gamifikáció",
             "Szoboszlai",
@@ -819,7 +821,7 @@ const MEDIA_DATABASE = [
         "title": "20 Éve Az Európai Unióban – Beszélgetés Pelle Anita és Löffler Tibor Szakértőkkel",
         "lead": "Szakértői mélyinterjú és kerekasztal-beszélgetés Magyarország 20 éves Európai Uniós tagságának (2004–2024) gazdasági és politikai mérlegéről. Vendégek: Dr. Pelle Anita (SZTE Gazdaságtudományi Kar docense) és Dr. Löffler Tibor (SZTE Állam- és Jogtudományi Kar docense).",
         "date": "2024-05-01",
-        "readTime": "15:00 perc • 100+ megtekintés",
+        "readTime": "15:00 perc adás",
         "thumbnail": "assets/youtube/yt-03.jpg",
         "url": "https://www.youtube.com/watch?v=oYN7en4FbeQ",
         "tags": [
@@ -839,7 +841,7 @@ const MEDIA_DATABASE = [
         "title": "Stúdió minőség töredék áron? – Maono PD400X mikrofon teszt",
         "lead": "Részletes, gyakorlati teszt a Maono PD400X dinamikus XLR/USB mikrofonról. Hangminta-összehasonlítás, podcastereknek és tartalomgyártóknak szóló beállítások, beépített DSP szoftveres EQ és ár-érték arány elemzés.",
         "date": "2024-02-15",
-        "readTime": "15:18 perc • 260+ megtekintés",
+        "readTime": "15:18 perc adás",
         "thumbnail": "assets/youtube/yt-02.jpg",
         "url": "https://www.youtube.com/watch?v=IvXxUCY1-Ro",
         "tags": [
